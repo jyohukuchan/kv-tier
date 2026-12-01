@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  rust-and-c-abi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install C toolchain
+        run: sudo apt-get update && sudo apt-get install -y build-essential
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Rust unit & integration tests (release)
+        run: cargo test --release
+
+      - name: Build staticlib (release)
+        run: cargo build --release
+
+      - name: Compile and run C ABI integration test
+        run: |
+          gcc -O2 -Wall -Wextra -Iinclude tests/c_api_test.c target/release/libkv_tier.a -lpthread -ldl -lm -o /tmp/kv_tier_c_api_test
+          /tmp/kv_tier_c_api_test

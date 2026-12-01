@@ -1,0 +1,27 @@
+[package]
+name = "kv-tier"
+version = "0.1.0"
+edition = "2021"
+description = "Single-node 3-tier (VRAM/RAM/NVMe io_uring) KV & hybrid state cache manager in Rust with C ABI"
+license = "Apache-2.0"
+repository = "https://github.com/jyohukuchan/kv-tier"
+readme = "README.md"
+keywords = ["kv-cache", "llm", "io-uring", "nvme", "cache"]
+categories = ["caching", "memory-management"]
+
+[lib]
+name = "kv_tier"
+crate-type = ["rlib", "staticlib"]
+
+[dependencies]
+crc32fast = "1.5"
+hashbrown = "0.16"
+io-uring = "0.7"
+libc = "0.2"
+parking_lot = "0.12"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

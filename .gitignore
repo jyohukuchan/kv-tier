@@ -1,0 +1,10 @@
+/target/
+**/*.rs.bk
+*.dat
+*.slab
+.cache/
+build/
+*.o
+*.so
+*.out
+c_api_test
